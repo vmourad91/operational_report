@@ -1,0 +1,19 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { TrendingUp } from "lucide-react";
+
+export default function KpiCard({ title, value, change, positive }) {
+  return (
+    <Card className="bg-gradient-to-r from-purple-700 to-purple-900 text-white rounded-2xl shadow-lg">
+      <CardContent className="p-6 flex flex-col space-y-2">
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <p className="text-3xl font-bold">{value}</p>
+        <div className="flex items-center space-x-2">
+          <TrendingUp className={`h-4 w-4 ${positive ? "text-green-300" : "text-red-300"}`} />
+          <span className={`${positive ? "text-green-300" : "text-red-300"}`}>
+            {change}
+          </span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
